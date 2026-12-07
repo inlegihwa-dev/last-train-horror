@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#07121b">
+<title>막차는 이미 떠났다</title>
+<style>
+:root{color-scheme:dark;--ink:#d7e7e4;--muted:#8da6a6;--amber:#ffb954;--teal:#74e2d1;--panel:#0b1c25}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#050b11;color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif}body{min-height:100svh;background:radial-gradient(ellipse at 50% 10%,#132a34 0,#08131b 48%,#04080d 100%);padding:18px 14px 28px}.wrap{max-width:980px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 auto 12px}.eyebrow{font-size:11px;letter-spacing:.22em;color:#83aaa8}.title{font-size:clamp(22px,5vw,38px);font-weight:900;letter-spacing:-.06em;margin:3px 0 0;color:#f0f2df;text-shadow:3px 3px #16303a}.tag{font-size:11px;color:#bb7e55;border:1px solid #623e36;padding:6px 9px;white-space:nowrap}.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 8px;padding:9px 12px;background:#0c1920;border:1px solid #263d43;color:#c7d8d2;font-size:13px}.hud strong{color:var(--teal)}.meter{width:112px;height:8px;background:#263238;border:1px solid #46545a;display:inline-block;vertical-align:middle;margin-left:7px}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#48c9a6,#f4b04c,#f35c56);transition:width .12s}.screen{position:relative;width:100%;overflow:hidden;border:2px solid #486066;background:#050b12;box-shadow:0 0 0 4px #0c1920,0 18px 70px #000b}.screen canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none}.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;background:linear-gradient(180deg,#07131bc7,#07131bc9);backdrop-filter:blur(1px)}.overlay[hidden]{display:none}.card{max-width:460px}.card .small{font-size:11px;letter-spacing:.18em;color:#a5c7c0}.card h2{font-size:clamp(21px,5vw,32px);margin:8px 0;color:#ffe2a5}.card p{font-size:14px;line-height:1.7;color:#d6e0d9;margin:8px 0 15px}.btn{appearance:none;border:1px solid #ffc474;background:#8b4a27;color:#fff2d2;font-size:16px;font-weight:800;padding:12px 24px;min-height:48px;cursor:pointer;box-shadow:4px 4px #34241f}.btn:active{transform:translate(2px,2px);box-shadow:2px 2px #34241f}.controls{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:13px;align-items:stretch}.dpad{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pad{min-height:58px;border:1px solid #385258;background:#10232b;color:#d9eee5;font-weight:800;font-size:17px;touch-action:none;user-select:none;-webkit-user-select:none}.pad:active,.pad.down{background:#24505a}.pad.use{background:#49331d;border-color:#b37b41;color:#ffe1aa;min-width:116px}.pad.torch{background:#102d30;border-color:#39756c;color:#8ff2dd;font-size:13px}.help{font-size:12px;color:#9bb0ac;line-height:1.7;margin:11px 2px}.loading{font-size:12px;color:#9ab5ac;margin:8px 2px}.error{color:#ffb09d}.credits{border-top:1px solid #263a40;margin-top:19px;padding-top:12px;color:#829995;font-size:11px;line-height:1.7}.credits a{color:#b7d9ce}.credits a:hover{color:#ffe2a5}.credits b{color:#b7c7bf}@media(min-width:700px){body{padding-top:26px}.hud{font-size:14px;padding:10px 14px}.controls{max-width:480px;margin-left:auto;margin-right:auto}.help{text-align:center}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top"><div><div class="eyebrow">LAST TRAIN / 00:17 AM</div><h1 class="title">막차는 이미 떠났다</h1></div><div class="tag">PIXELCORE · WEBGL2</div></header>
+<div class="hud"><span id="objective">전원을 복구하고 출구로 가</span><span>퓨즈 <strong id="fuses">0 / 3</strong> <span style="margin-left:10px">기척</span><span class="meter" aria-label="기척"><i id="fear"></i></span></span></div>
+<section class="screen" aria-label="게임 화면"><canvas id="game" width="320" height="180" aria-label="도트 공포 게임"></canvas>
+<div class="overlay" id="startOverlay"><div class="card"><div class="small">막차가 떠난 뒤, 역은 숨을 쉰다</div><h2>전원이 끊겼다</h2><p>바닥에 흩어진 퓨즈 3개를 찾아 배전반에 꽂아<br>노란 비상등 아래 출구로 달려가</p><button class="btn" id="start">게임 시작</button></div></div>
+<div class="overlay" id="endOverlay" hidden><div class="card"><div class="small">도착 기록 · 00:17</div><h2>출구는 열려 있었다</h2><p>뒤에서 네 이름을 부르는 소리가 났다.<br>역무실엔 아무도 없었다.</p><button class="btn" id="restart">다시 하기</button></div></div>
+</section>
+<div class="loading" id="status" role="status">Pixelcore 엔진 불러오는 중…</div>
+<div class="controls" aria-label="터치 조작"><div class="dpad"><button class="pad" id="left" aria-label="왼쪽 이동">◀</button><button class="pad" id="right" aria-label="오른쪽 이동">▶</button></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="pad use" id="use">조작 / E</button><button class="pad torch" id="torch">손전등 F</button></div></div>
+<p class="help">이동: A / D 또는 방향키 · 배전반: E / 터치 · 손전등: F / 터치<br>빛이 켜져 있을 때 그림자는 물러나</p>
+<div class="credits"><b>제작</b> · Pixelcore 엔진을 사용한 오리지널 도트 호러 데모 · <a href="https://github.com/xikhar/pixelcore" target="_blank" rel="noreferrer">Pixelcore</a><br><b>구도 참고</b> · Daniel von Appen / Wikimedia Commons / CC0 1.0 · <a href="https://commons.wikimedia.org/wiki/File:Empty_subway_platform_(Unsplash).jpg" target="_blank" rel="noreferrer">참고 사진 출처</a>. 사진 자체는 게임에 넣지 않았어.</div>
+</main>
+<script type="module">
+import { createApp } from 'https://cdn.jsdelivr.net/gh/xikhar/pixelcore@d6ed15e496217985402e6ef0f6c37bb6d35d7b42/skills/pixelcore/assets/engine/pixelcore.js';
+const $=id=>document.getElementById(id), canvas=$('game');
+const s={x:27,shadow:268,fuses:[false,false,false],fx:[77,129,222],powered:false,win:false,started:false,light:false,fear:0,msg:'퓨즈 3개를 찾아 배전반으로',pulse:false};
+const held={left:false,right:false};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function hud(){ $('fuses').textContent=s.fuses.filter(Boolean).length+' / 3'; $('objective').textContent=s.msg; $('fear').style.width=Math.round(s.fear)+'%'; }
+function reset(startNow){s.x=27;s.shadow=268;s.fuses=[false,false,false];s.powered=false;s.win=false;s.light=false;s.fear=0;s.started=!!startNow;s.msg='퓨즈 3개를 찾아 배전반으로';held.left=false;held.right=false;s.pulse=false;$('startOverlay').hidden=!!startNow;$('endOverlay').hidden=true;hud();}
+$('start').addEventListener('click',()=>reset(true)); $('restart').addEventListener('click',()=>reset(true));
+function bindHold(id,key){const el=$(id);const down=e=>{e.preventDefault();held[key]=true;el.classList.add('down');try{el.setPointerCapture(e.pointerId)}catch{}};const up=e=>{e.preventDefault();held[key]=false;el.classList.remove('down')};el.addEventListener('pointerdown',down);for(const ev of ['pointerup','pointercancel','pointerleave'])el.addEventListener(ev,up)}
+bindHold('left','left');bindHold('right','right');
+$('use').addEventListener('pointerdown',e=>{e.preventDefault();s.pulse=true});$('torch').addEventListener('pointerdown',e=>{e.preventDefault();s.light=!s.light;$('torch').classList.toggle('down',s.light)});
+window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowleft','arrowright',' ','e'].includes(k))e.preventDefault();if(k==='a'||k==='arrowleft')held.left=true;if(k==='d'||k==='arrowright')held.right=true;if(!e.repeat&&(k==='e'||k===' '))s.pulse=true;if(!e.repeat&&k==='f'){s.light=!s.light;$('torch').classList.toggle('down',s.light)}});
+window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='a'||k==='arrowleft')held.left=false;if(k==='d'||k==='arrowright')held.right=false});window.addEventListener('blur',()=>{held.left=false;held.right=false});
+const game={
+ update(dt){if(!s.started||s.win)return;let d=(held.right?1:0)-(held.left?1:0);s.x=clamp(s.x+d*62*dt,18,301);if(!s.powered&&s.x>276)s.x=276;
+ for(let i=0;i<3;i++)if(!s.fuses[i]&&Math.abs(s.x-s.fx[i])<8){s.fuses[i]=true;s.msg='퓨즈를 찾았어. '+s.fuses.filter(Boolean).length+' / 3';hud()}
+ const use=s.pulse;s.pulse=false;if(use&&Math.abs(s.x-164)<24){if(s.fuses.every(Boolean)){s.powered=true;s.msg='전원이 돌아왔어. 오른쪽 출구로 뛰어';}else{s.msg='배전반에 퓨즈가 더 필요해'}}
+ if(s.powered&&s.x>292){s.win=true;s.msg='밖으로 나왔어';$('endOverlay').hidden=false}
+ const away=Math.sign(s.shadow-s.x)||1;s.shadow=clamp(s.shadow+(s.light?away*26:-away*7)*dt,20,304);const near=Math.max(0,1-Math.abs(s.shadow-s.x)/68);s.fear=clamp(s.fear+(near*(s.light?-31:18)-4)*dt,0,100);if(s.fear>84&&!s.light)s.msg='등 뒤에 있어. 손전등을 켜';hud();},
+ render(r){const b=r.batch;const R=(x,y,w,h,c)=>b.rect(x,y,w,h,c);
+ R(0,0,320,180,0x07121b);R(0,0,320,48,0x0b1b23);R(0,48,320,91,0x10252d);
+ // old tiled wall, damp seams, and station grime
+ for(let x=0;x<320;x+=32){R(x,49,1,89,0x28434a);R(x+2,56+(x%3)*3,2,7,0x1b343a);R(x+8,119,11,2,0x1c3034)}for(let y=69;y<139;y+=22)R(0,y,320,1,0x20383e);
+ // broken fluorescent strips and amber emergency spill
+ R(22,17,83,4,0x27444b);R(28,18,52,2,0x9bb79f);R(140,18,58,3,0x16282e);R(208,17,76,4,0x32434a);R(215,18,37,2,0xc18c4d);R(264,42,56,98,0x392a24);R(269,47,46,88,0x68432a);R(276,51,32,80,s.powered?0xffb954:0x73502d);R(281,54,4,74,0xf2c272);R(296,54,4,74,0xf2c272);R(273,128,44,7,0x252122);
+ // overhead cable, signs and rusted warning stripe
+ R(5,36,257,2,0x28383b);R(46,28,37,11,0x14252b);R(49,31,25,2,0x7e9891);R(50,35,18,1,0x3d6265);R(0,135,320,3,0x6c3a31);R(0,139,320,1,0xc16c45);
+ // floor, track trench, rails, wet broken reflections
+ R(0,142,320,38,0x18252a);R(0,145,320,2,0x425052);R(0,163,320,17,0x0b1116);R(0,164,320,2,0x4c5553);R(0,174,320,2,0x4c5553);for(let x=4;x<320;x+=24){R(x,166,8,2,0x283337);R(x+12,170,7,1,0x182327)}R(29,151,49,2,0x365051);R(42,154,23,1,0x60716b);R(184,151,45,2,0x29464a);R(235,156,28,1,0x58615b);
+ // distant black stair mouth and warning lamp
+ R(0,76,25,62,0x071116);R(4,82,18,2,0x36525a);R(9,87,8,1,0x263c43);R(110,49,3,36,0x09151a);R(112,50,1,28,0x426066);R(244,46,3,8,0x9c4c3b);R(249,46,3,8,0x9c4c3b);
+ // fuse pickups: little cyan ceramic pixels
+ for(let i=0;i<3;i++)if(!s.fuses[i]){const x=s.fx[i];R(x-5,127,12,2,0x164b4d);R(x-3,129,8,10,0x39b9aa);R(x-2,131,6,4,0xa2f5d9);R(x-1,135,4,2,0x15716d);R(x-4,139,10,1,0x2c6260)}
+ // breaker panel
+ R(153,82,23,41,0x101b1e);R(156,84,17,36,0x754b38);R(158,86,13,32,0x263335);R(160,89,9,7,s.powered?0x62dda3:0x9f493e);R(162,91,5,3,s.powered?0xc6ffe0:0xe08d67);R(159,100,11,2,0x9f8266);R(159,105,3,11,0x715341);R(165,105,4,11,0x443a34);R(155,120,19,2,0x111a1d);
+ // shadow passenger, made from hard-edged pixels
+ const sx=Math.round(s.shadow);if(Math.abs(sx-s.x)<74&&!s.light){R(sx-8,113,16,28,0x101015);R(sx-6,104,12,10,0x14141a);R(sx-4,106,8,2,0x303039);R(sx-10,121,4,15,0x101015);R(sx+6,119,4,17,0x101015);R(sx-7,140,5,3,0x080c10);R(sx+2,140,6,3,0x080c10)}else{R(sx-3,132,6,9,0x172025);R(sx-2,129,4,3,0x20272a)}
+ // player: raincoat, dark hair, one lit pixel on the face
+ const px=Math.round(s.x);R(px-5,128,10,13,0x10191c);R(px-4,130,8,9,0xd58b52);R(px-5,125,10,6,0x253c43);R(px-4,123,8,4,0x17262c);R(px-4,138,3,6,0x8c5d42);R(px+1,138,3,6,0x64483b);R(px-7,131,3,9,0x25383e);R(px+4,131,3,8,0x25383e);R(px+2,132,1,1,0xffd184);
+ // flashlight sliver and low danger glow
+ if(s.light){const dir=s.shadow>=s.x?1:-1;R(px+(dir>0?7:-58),129,51,14,0x203a3b);R(px+(dir>0?11:-51),132,43,7,0x325450);R(px+(dir>0?8:-11),132,3,2,0xffd982)}if(s.fear>45){R(0,48,320,2,0x492a32);R(0,137,320,2,0x492a32)}
+ }
+};
+(async()=>{try{const app=await createApp({canvas,width:320,height:180,scenes:{game},initial:'game',input:{preset:'platformer'}});app.start();$('status').textContent='Pixelcore WebGL2 준비 완료 · 화면을 눌러 시작';$('status').classList.remove('error');}catch(err){console.error('Pixelcore startup failed',err);$('status').textContent='Pixelcore를 불러오지 못했어. 새로고침하거나 네트워크를 확인해줘.';$('status').classList.add('error');$('start').disabled=true;$('start').textContent='엔진 오류';}})();
+</script>
+</body>
+</html>
